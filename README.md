@@ -1,5 +1,10 @@
-> **Fork note.** This is a modified copy of [hAr1x/ha-franklinwh-modbus](https://github.com/hAr1x/ha-franklinwh-modbus) v0.1.6, licensed under GPL-3.0 like the original.
-> Change: each aGate gets a **Max Export Power** number (watts, `-1` = no cap) that reads and sets the aGate's export cap over its local Direct Connect protocol (TCP 9000, command 1903 `maxExportPower`, read-modify-write of the whole block, confirmed by re-read). It polls every 5 minutes and writes only when you set it. See `custom_components/ha_franklinwh_modbus/direct_connect.py`.
+## Why this fork
+
+This is a modified copy of [hAr1x/ha-franklinwh-modbus](https://github.com/hAr1x/ha-franklinwh-modbus) v0.1.6, with thanks to hAr1x for the original. It is licensed under GPL-3.0 like the original.
+
+Our site has two FranklinWH aGates. When one has excess energy and the other needs to charge, we have the full one export and the other import the same amount, so power moves from one battery system to the other. To control how much the full one sends, Home Assistant needs to see and set each aGate's export setting, which the original integration doesn't expose.
+
+This fork adds a **Max Export Power** number to each aGate (watts, `-1` = no cap). It reads and sets the aGate's export setting over its local Direct Connect protocol (TCP 9000, command 1903 `maxExportPower`), as a read-modify-write of the whole block confirmed by a re-read. It polls every 5 minutes and only writes when you change the number. Everything else is unchanged from upstream. See `custom_components/ha_franklinwh_modbus/direct_connect.py`.
 
 # FranklinWH Modbus
 
