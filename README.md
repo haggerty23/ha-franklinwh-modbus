@@ -1,3 +1,6 @@
+> **Fork note.** This is a modified copy of [hAr1x/ha-franklinwh-modbus](https://github.com/hAr1x/ha-franklinwh-modbus) v0.1.6, licensed under GPL-3.0 like the original.
+> Change: each aGate gets a **Max Export Power** number (watts, `-1` = no cap) that reads and sets the aGate's export cap over its local Direct Connect protocol (TCP 9000, command 1903 `maxExportPower`, read-modify-write of the whole block, confirmed by re-read). It polls every 5 minutes and writes only when you set it. See `custom_components/ha_franklinwh_modbus/direct_connect.py`.
+
 # FranklinWH Modbus
 
 Monitor and control your FranklinWH battery system directly from Home
